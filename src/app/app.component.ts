@@ -39,9 +39,9 @@ interface ITravelBlogPost {
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnDestroy {
-  readonly notificationService = inject(NotificationService);
-  private readonly localStorageService = inject(LocalStorageService);
-  readonly notificationType = NotificationType;
+  readonly notificationService: NotificationService = inject(NotificationService);
+  private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
+  readonly notificationType: typeof NotificationType = NotificationType;
   companyName: string = 'РУМТИБЕТ';
   tourLocation: string = '';
   tourDate: string = '';

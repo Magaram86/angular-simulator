@@ -133,8 +133,8 @@
         Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.
       </p>
 
-      <button class="button" type="button"
-        (click)="notificationService.addMessage(notificationType.Warn, 'Программа недоступна')">
+      <button id="tour-program-button" class="button" type="button"
+        (click)="notificationService.addMessage(notificationType.WARN, 'Программа недоступна')">
         Программа тура
       </button>
     </div>
@@ -171,7 +171,7 @@
         }
       </div>
       <button id="tour-pricing-button" class="button" type="button"
-        (click)="notificationService.addMessage(notificationType.Info, 'Стоимость отправлена на почту')">
+        (click)="notificationService.addMessage(notificationType.INFO, 'Стоимость отправлена на почту')">
         Стоимость программ
       </button>
     </div>
@@ -196,7 +196,7 @@
         <img class="popular-tour-image" [src]="'/images/popular-tours/' + tour.image + '.png'" [alt]="tour.title">
 
         <div class="popular-tour-rating">
-          <img class="popular-tour-star" src="/images/svg/rating-star.svg" alt="Звезда рейтинга">
+          <img class="popular-tour-star" src="/images/svg/rating-star-icon.svg" alt="Звезда рейтинга">
           <span>{{ tour.rating.toFixed(1) }}</span>
         </div>
 
@@ -213,7 +213,7 @@
     </div>
 
     <button id="popular-tours-button" class="button" type="button"
-      (click)="notificationService.addMessage(notificationType.Success, 'Направления получены')">
+      (click)="notificationService.addMessage(notificationType.SUCCESS, 'Направления получены')">
       Рейтинг направлений
     </button>
   </div>
@@ -237,15 +237,15 @@
 
           <div class="travel-blog-footer">
             <time>{{ post.date }}</time>
-            <a href="#" (click)="$event.preventDefault()">читать статью</a>
+            <a [id]="'travel-blog-link-' + post.id" href="#" (click)="$event.preventDefault()">читать статью</a>
           </div>
         </div>
       </article>
       }
     </div>
 
-    <button class="button travel-blog-button" type="button"
-      (click)="notificationService.addMessage(notificationType.Error, 'Материалы недоступны')">
+    <button id="travel-blog-button" class="button travel-blog-button" type="button"
+      (click)="notificationService.addMessage(notificationType.ERROR, 'Материалы недоступны')">
       Другие материалы
     </button>
   </div>
@@ -262,8 +262,8 @@
 
 <div class="toast-container">
 
-  @for (message of notificationService.messages(); track message.id) {
-  <ng-container [ngTemplateOutlet]="toastTemplate" [ngTemplateOutletContext]="{ $implicit: message }" />
+  @for (message of notificationService.messages; track message.id) {
+    <ng-container [ngTemplateOutlet]="toastTemplate" [ngTemplateOutletContext]="{ $implicit: message }" />
   }
 </div>
 
@@ -276,7 +276,8 @@
       <span>{{ message.text }}</span>
     </div>
 
-    <button type="button" aria-label="Закрыть уведомление" (click)="notificationService.closeMessage(message.id)">
+    <button [id]="'toast-close-button-' + message.id" type="button" aria-label="Закрыть уведомление"
+      (click)="notificationService.closeMessage(message.id)">
       <img src="/images/svg/notification-close-icon.svg" alt="">
     </button>
   </div>
