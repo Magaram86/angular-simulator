@@ -16,7 +16,7 @@ export class NotificationService {
       text,
     };
 
-    this.messages.unshift(message);
+    this.messages = [message, ...this.messages];
     setTimeout((): void => {
       this.closeMessage(message.id);
     }, 5000);

@@ -41,7 +41,7 @@ interface ITravelBlogPost {
 export class AppComponent implements OnDestroy {
   readonly notificationService: NotificationService = inject(NotificationService);
   private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
-  readonly notificationType: typeof NotificationType = NotificationType;
+  readonly notificationType = NotificationType;
   companyName: string = 'РУМТИБЕТ';
   tourLocation: string = '';
   tourDate: string = '';
