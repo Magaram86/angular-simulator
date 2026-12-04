@@ -8,6 +8,7 @@ import { NotificationService } from './notification.service';
 import { NgTemplateOutlet } from '@angular/common';
 import { NotificationType } from './notification-type';
 import { LocalStorageService } from './local-storage.service';
+
 interface ITourBenefit {
   id: number;
   title: string;
@@ -32,6 +33,13 @@ interface ITravelBlogPost {
   image: string;
 }
 
+interface INotificationType {
+  SUCCESS: NotificationType;
+  INFO: NotificationType;
+  WARN: NotificationType;
+  ERROR: NotificationType;
+}
+
 @Component({
   selector: 'app-root',
   imports: [FormsModule, NgTemplateOutlet],
@@ -41,7 +49,7 @@ interface ITravelBlogPost {
 export class AppComponent implements OnDestroy {
   readonly notificationService: NotificationService = inject(NotificationService);
   private readonly localStorageService: LocalStorageService = inject(LocalStorageService);
-  readonly notificationType = NotificationType;
+  readonly notificationType: INotificationType = NotificationType;
   companyName: string = 'РУМТИБЕТ';
   tourLocation: string = '';
   tourDate: string = '';
