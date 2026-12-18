@@ -1,0 +1,229 @@
+<section class="hero">
+  <div class="container hero-container">
+    <h1 class="hero-title">
+      Насладись прогулкой в горах<br>
+      с командой единомышленников
+    </h1>
+
+    <div class="tour-search">
+      <div class="tour-search-field">
+        <label class="visually-hidden" for="tour-location">
+          Локация для тура
+        </label>
+        <select id="tour-location" [(ngModel)]="tourLocation">
+          <option value="">Локация для тура</option>
+          <option value="elbrus">Эльбрус</option>
+          <option value="altai">Алтай</option>
+          <option value="kavkaz">Кавказ</option>
+        </select>
+        <span class="tour-search-hint">
+          выберите из списка
+        </span>
+      </div>
+
+      <div class="tour-search-field">
+        <label class="visually-hidden" for="tour-date">
+          Дата похода
+        </label>
+        <input id="tour-date" type="date" [(ngModel)]="tourDate">
+        <span class="tour-search-hint">
+          укажите дату
+        </span>
+      </div>
+
+      <div class="tour-search-field">
+        <label class="visually-hidden" for="tour-participants">
+          Участники
+        </label>
+        <select id="tour-participants" [(ngModel)]="tourParticipants">
+          <option value="">Участники</option>
+          <option value="4">4 человека</option>
+          <option value="5">5 человек</option>
+          <option value="6">6 человек</option>
+        </select>
+        <span class="tour-search-hint">
+          выберите из списка
+        </span>
+      </div>
+
+      <button id="find-program-button" class="tour-search-button button" type="button"
+        [disabled]="!tourLocation || !tourDate || !tourParticipants">
+        Найти программу
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="about-tour">
+  <div class="container about-tour-container">
+    <div class="about-tour-images">
+      <img class="about-tour-image about-tour-image-back" src="/images/about-tour/about-tour-back.png" alt="">
+      <img class="about-tour-image about-tour-image-front" src="/images/about-tour/about-tour-front.png" alt="">
+      <button id="about-tour-play-button" class="about-tour-play-button" type="button">
+        <img src="/images/svg/play-icon.svg" alt="">
+      </button>
+    </div>
+
+    <div class="about-tour-content">
+      <span class="about-tour-subtitle section-subtitle">
+        О нашем походе
+      </span>
+
+      <h2 class="about-tour-title section-title">
+        Исследуйте все горные массивы мира вместе с нами
+      </h2>
+
+      <p class="about-tour-description">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард
+        МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в
+        Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.
+      </p>
+
+      <button id="tour-program-button" class="button" type="button"
+        (click)="notificationService.showWarn('Программа недоступна')">
+        Программа тура
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="tour-programs">
+  <div class="container tour-programs-container">
+    <div class="tour-programs-content">
+      <span class="tour-programs-subtitle section-subtitle">
+        Наше предложение
+      </span>
+
+      <h2 class="tour-programs-title section-title">
+        Лучшие программы для тебя
+      </h2>
+
+      <p class="tour-programs-description">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э.,
+        то есть более двух тысячелетий назад. Ричард МакКлинток,
+        профессор латыни из колледжа.
+      </p>
+
+      <div class="tour-programs-benefits">
+        @for (benefit of tourBenefits; track benefit.id) {
+          <div class="tour-programs-benefit">
+            <img [src]="'/images/svg/' + benefit.icon + '.svg'" [alt]="benefit.title">
+
+            <div class="tour-programs-benefit-content">
+              <h3>{{ benefit.title }}</h3>
+              <p>{{ benefit.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <button id="tour-pricing-button" class="button" type="button"
+        (click)="notificationService.showInfo('Стоимость отправлена на почту')">
+        Стоимость программ
+      </button>
+    </div>
+
+    <div class="tour-programs-images">
+      <img src="/images/tour-programs/mountain-lake.png" alt="Горное озеро">
+      <img src="/images/tour-programs/mountain-hiking.png" alt="Поход в горы">
+      <img src="/images/tour-programs/snowy-mountains.png" alt="Поездка по снежным горам">
+      <img src="/images/tour-programs/mountain-valley.png" alt="Горная долина">
+    </div>
+  </div>
+</section>
+
+<section class="popular-tours">
+  <div class="container popular-tours-container">
+    <span class="section-subtitle">по версии отдыхающих</span>
+    <h2 class="section-title">Популярные направления</h2>
+
+    <div class="popular-tours-list">
+      @for (tour of popularTours; track tour.id) {
+        <article class="popular-tour">
+          <img class="popular-tour-image" [src]="'/images/popular-tours/' + tour.image + '.png'" [alt]="tour.title">
+
+          <div class="popular-tour-rating">
+            <img class="popular-tour-star" src="/images/svg/rating-star-icon.svg" alt="Звезда рейтинга">
+            <span>{{ tour.rating.toFixed(1) }}</span>
+          </div>
+
+          <div class="popular-tour-info">
+            <div class="popular-tour-description">
+              <h3>{{ tour.title }}</h3>
+              <p>{{ tour.description }}</p>
+            </div>
+
+            <span class="popular-tour-price">{{ tour.price }} $</span>
+          </div>
+        </article>
+      }
+    </div>
+
+    <button id="popular-tours-button" class="button" type="button"
+      (click)="notificationService.showSuccess('Направления получены')">
+      Рейтинг направлений
+    </button>
+  </div>
+</section>
+
+<section class="travel-blog">
+  <div class="container travel-blog-container">
+    <span class="section-subtitle">делимся впечатлениями</span>
+    <h2 class="section-title">Блог о путешествиях</h2>
+
+    <div class="travel-blog-list">
+      @for (post of travelBlogPosts; track post.id) {
+        <article class="travel-blog-card">
+          <img class="travel-blog-image" [src]="'/images/travel-blog/' + post.image + '.png'" [alt]="post.title">
+
+          <div class="travel-blog-content">
+            <div class="travel-blog-text">
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.description }}</p>
+            </div>
+
+            <div class="travel-blog-footer">
+              <time>{{ post.date }}</time>
+              <a [id]="'travel-blog-link-' + post.id" href="#" (click)="$event.preventDefault()">читать статью</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <button id="travel-blog-button" class="button travel-blog-button" type="button"
+      (click)="notificationService.showError('Материалы недоступны')">
+      Другие материалы
+    </button>
+  </div>
+</section>
+
+<section class="photo-gallery">
+  <div class="container photo-gallery-container">
+    <span class="section-subtitle">фото-отчет</span>
+    <h2 class="section-title">Делимся впечатлениями</h2>
+
+    <div class="photo-gallery-list">
+      <img class="photo-gallery-wide" src="/images/photo-gallery/hot-air-balloons.png" alt="Воздушные шары">
+      <img src="/images/photo-gallery/travel-map.png" alt="Карта путешествия">
+      <img src="/images/photo-gallery/sailing-yacht.png" alt="Парусная яхта">
+      <img src="/images/photo-gallery/aerial-beach.png" alt="Пляж с высоты">
+      <img class="photo-gallery-wide" src="/images/photo-gallery/mountain-canyon.png" alt="Горный каньон">
+      <img src="/images/photo-gallery/travel-essentials.png" alt="Туристические принадлежности">
+    </div>
+
+    <div class="photo-gallery-actions">
+      <div class="live-input">
+        <label for="live-input-field">Введите текст:</label>
+        <div class="live-input-content">
+          <input id="live-input-field" type="text" [(ngModel)]="liveInputText" placeholder="Напишите что-нибудь">
+          <span>{{ liveInputText }}</span>
+        </div>
+      </div>
+
+      <button id="pinterest-button" class="button" type="button">
+        Наш pinterest
+      </button>
+    </div>
+  </div>
+</section>

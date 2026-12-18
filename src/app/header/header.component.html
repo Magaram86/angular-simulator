@@ -1,0 +1,46 @@
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="/images/svg/logo-icon.svg" alt="">
+        <span>{{ companyName }}</span>
+      </div>
+
+    <nav class="nav">
+      @for (link of navigationLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          {{ link.title }}
+        </a>
+      }
+    </nav>
+
+      <div class="header-actions">
+        <button id="consultation-button" class="consultation-button" type="button">
+          Консультация
+        </button>
+
+        @if (showDateTime) {
+          <div class="header-datetime">
+            {{ currentDate.toLocaleString('ru-RU') }}
+          </div>
+        } @else {
+          <div class="header-counter">
+            <button id="counter-decrement" type="button" (click)="decrementCounter()" [disabled]="counter === 0">
+              −
+            </button>
+            <span class="counter-value">{{ counter }}</span>
+            <button id="counter-increment" type="button" (click)="incrementCounter()">
+              +
+            </button>
+          </div>
+        }
+
+        <button id="header-toggle-button" class="header-toggle-button" type="button" (click)="toggleHeaderDisplay()">
+          {{ showDateTime ? 'Показать счётчик' : 'Показать время' }}
+        </button>
+      </div>
+    </div>
+  </header>
