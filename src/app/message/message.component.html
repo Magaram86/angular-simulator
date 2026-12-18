@@ -1,0 +1,21 @@
+<div class="toast-container">
+  @for (message of notificationService.messages; track message.id) {
+    <ng-container [ngTemplateOutlet]="toastTemplate" [ngTemplateOutletContext]="{ $implicit: message }" />
+  }
+</div>
+
+<ng-template #toastTemplate let-message>
+  <div class="toast">
+    <img class="toast-icon" src="/images/svg/notification-icon.svg" alt="Иконка уведомления">
+
+    <div class="toast-content">
+      <strong>{{ message.type }}</strong>
+      <span>{{ message.text }}</span>
+    </div>
+
+    <button [id]="'toast-close-button-' + message.id" type="button" aria-label="Закрыть уведомление"
+      (click)="notificationService.closeMessage(message.id)">
+      <img src="/images/svg/notification-close-icon.svg" alt="">
+    </button>
+  </div>
+</ng-template>

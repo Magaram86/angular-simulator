@@ -9,7 +9,23 @@ export class NotificationService {
   messages: INotification[] = [];
   private nextId: number = 1;
 
-  addMessage(type: NotificationType, text: string): void {
+  showWarn(text: string): void {
+    this.addMessage(NotificationType.WARN, text);
+  }
+
+  showError(text: string): void {
+    this.addMessage(NotificationType.ERROR, text);
+  }
+
+  showSuccess(text: string): void {
+    this.addMessage(NotificationType.SUCCESS, text);
+  }
+
+  showInfo(text: string): void {
+    this.addMessage(NotificationType.INFO, text);
+  }
+
+  private addMessage(type: NotificationType, text: string): void {
     const message: INotification = {
       id: this.nextId++,
       type,
