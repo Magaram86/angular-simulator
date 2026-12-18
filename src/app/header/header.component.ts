@@ -14,8 +14,8 @@ export class HeaderComponent implements OnDestroy {
   showDateTime: boolean = true;
 
   navigationLinks = [
-    { title: 'Главная', path: '/' },
-    { title: 'Пользователи', path: '/users' },
+    { id: 'header-home-link', title: 'Главная', path: '/' },
+    { id: 'header-users-link', title: 'Пользователи', path: '/users' },
   ];
 
   private timerId: ReturnType<typeof setInterval> | undefined;
